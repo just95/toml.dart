@@ -6,7 +6,7 @@ environment:
   sdk: ">=3.8.0 <4.0.0"
 dependencies:
   meta: ^1.16.0
-  petitparser: ^7.0.1
+  petitparser: ^7.3.0
   collection: ^1.16.0
   web: ^1.1.1
 dev_dependencies:

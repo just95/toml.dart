@@ -50,14 +50,16 @@ class TomlParserException extends TomlException implements FormatException {
   );
 
   /// Lazily evaluated tuple of the [line] and [column].
-  late final List<int> _lineAndColumn = Token.lineAndColumnOf(source, offset);
+  late final ({int line, int column}) _lineAndColumn = source.locationAt(
+    offset,
+  );
 
   /// The line that contains the [offset] within the [source].
-  int get line => _lineAndColumn[0];
+  int get line => _lineAndColumn.line;
 
   /// The column within the [line] that corresponds to the [offset] within
   /// the [source].
-  int get column => _lineAndColumn[1];
+  int get column => _lineAndColumn.column;
 
   @override
   bool operator ==(Object other) =>
